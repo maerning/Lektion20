@@ -184,7 +184,7 @@ summary{cursor:pointer;font-weight:800;color:var(--gold2)}
 </div>
 <div class="card"><h3>Zeitverhältnis im AcI</h3>
 <table><tr><th>Infinitiv</th><th>Zeitverhältnis</th><th>Beispiel</th><th>Übersetzung</th></tr>
-<tr><td>Präsens Aktiv</td><td><b>gleichzeitig</b></td><td class="lat">Scitis Romanos semper vincere.</td><td class="de">Ihr wisst, dass die Römer immer siegen.</td></tr>
+<tr><td>Präsens Aktiv</td><td><b>gleichzeitig</b></td><td class="lat">Scimus Romanos multas terras tenere.</td><td class="de">Wir wissen, dass die Römer viele Länder besitzen.</td></tr>
 <tr><td>Präsens Passiv</td><td><b>gleichzeitig</b></td><td class="lat">Audio Britannos vinci.</td><td class="de">Ich höre, dass die Britannier besiegt werden.</td></tr>
 <tr><td>Perfekt Aktiv</td><td><b>vorzeitig</b></td><td class="lat">Calgacus Romanos multas gentes vicisse dicit.</td><td class="de">Calgacus sagt, dass die Römer viele Völker besiegt haben.</td></tr>
 <tr><td>Perfekt Passiv</td><td><b>vorzeitig</b></td><td class="lat">Audio Britannos victos esse.</td><td class="de">Ich höre, dass die Britannier besiegt worden sind.</td></tr></table>
@@ -324,9 +324,9 @@ const norm=s=>s.toLowerCase().replace(/[āēīōū]/g,c=>({ā:'a',ē:'e',ī:'i',
 const PC=[
  {s:'Amici tuba territi statim abeunt.',ppp:'territi',bez:'Amici',kl:[0,2],m:['Die durch die Trompete erschreckten Freunde gehen sofort weg.','Die Freunde, die durch die Trompete erschreckt worden sind, gehen sofort weg.','Weil die Freunde durch die Trompete erschreckt worden sind, gehen sie sofort weg. (kausal)','Die Freunde sind durch die Trompete erschreckt worden und gehen deshalb sofort weg.']},
  {s:'Duo Britanni a Calgaco missi prope castra sedent.',ppp:'missi',bez:'Britanni',kl:[0,4],m:['Zwei von Calgacus geschickte Britannier sitzen nahe beim Lager.','Zwei Britannier, die von Calgacus geschickt worden sind, sitzen nahe beim Lager.','Nachdem zwei Britannier von Calgacus geschickt worden sind, sitzen sie nahe beim Lager. (temporal)','Zwei Britannier sind von Calgacus geschickt worden und sitzen nun nahe beim Lager.']},
- {s:'Agricola milites in castra vocatos monet.',ppp:'vocatos',bez:'milites',kl:[1,4],m:['Agricola ermahnt die ins Lager gerufenen Soldaten.','Agricola ermahnt die Soldaten, die ins Lager gerufen worden sind.','Nachdem die Soldaten ins Lager gerufen worden sind, ermahnt Agricola sie. (temporal)','Die Soldaten sind ins Lager gerufen worden und Agricola ermahnt sie.']},
+ {s:'Calgacus amicos ad castra missos exspectat.',ppp:'missos',bez:'amicos',kl:[1,4],m:['Calgacus erwartet die zum Lager geschickten Freunde.','Calgacus erwartet die Freunde, die zum Lager geschickt worden sind.','Nachdem die Freunde zum Lager geschickt worden sind, erwartet Calgacus sie. (temporal)','Die Freunde sind zum Lager geschickt worden und Calgacus erwartet sie.']},
  {s:'Britanni a Romanis victi tamen non fugiunt.',ppp:'victi',bez:'Britanni',kl:[0,3],m:['Die von den Römern besiegten Britannier fliehen dennoch nicht.','Die Britannier, die von den Römern besiegt worden sind, fliehen dennoch nicht.','Obwohl die Britannier von den Römern besiegt worden sind, fliehen sie dennoch nicht. (konzessiv – Signal: tamen)','Die Britannier sind von den Römern besiegt worden, fliehen aber dennoch nicht.']},
- {s:'Filius a patre monitus statim abit.',ppp:'monitus',bez:'Filius',kl:[0,3],m:['Der vom Vater ermahnte Sohn geht sofort weg.','Der Sohn, der vom Vater ermahnt worden ist, geht sofort weg.','Weil der Sohn vom Vater ermahnt worden ist, geht er sofort weg. (kausal)','Der Sohn ist vom Vater ermahnt worden und geht sofort weg.']},
+ {s:'Milites a Calgaco moniti arma capiunt.',ppp:'moniti',bez:'Milites',kl:[0,3],m:['Die von Calgacus ermahnten Soldaten ergreifen die Waffen.','Die Soldaten, die von Calgacus ermahnt worden sind, ergreifen die Waffen.','Weil die Soldaten von Calgacus ermahnt worden sind, ergreifen sie die Waffen. (kausal)','Die Soldaten sind von Calgacus ermahnt worden und ergreifen die Waffen.']},
  {s:'Britanni oppida a Romanis capta spectant.',ppp:'capta',bez:'oppida',kl:[1,4],m:['Die Britannier betrachten die von den Römern eroberten Städte.','Die Britannier betrachten die Städte, die von den Römern erobert worden sind.','– (Ein Gliedsatz passt hier kaum: Das PC beschreibt nur die Städte.)','Die Städte sind von den Römern erobert worden und die Britannier betrachten sie.']}];
 const PCLAB=['1. wörtlich','2. Relativsatz','3. Gliedsatz','4. Beiordnung'];
 let pcI=-1,pcSt=0,pcR=0,pcN=0;const pcOrder=shuf(PC.map((_,i)=>i));
@@ -345,7 +345,7 @@ $('#pcNext').onclick=pcNeu;pcNeu();
 const ACI=[
  {s:'Alter amicum timere videt.',kv:'videt',z:'gleichzeitig',d:'Der andere sieht, dass der Freund sich fürchtet.',w:'Infinitiv Präsens (timere) → gleichzeitig.'},
  {s:'Calgacus Romanos multas gentes vicisse dicit.',kv:'dicit',z:'vorzeitig',d:'Calgacus sagt, dass die Römer viele Völker besiegt haben.',w:'Infinitiv Perfekt Aktiv (vicisse) → vorzeitig.'},
- {s:'Scitis Romanos semper vincere.',kv:'Scitis',z:'gleichzeitig',d:'Ihr wisst, dass die Römer immer siegen.',w:'Infinitiv Präsens (vincere) → gleichzeitig.'},
+ {s:'Scimus Romanos multas terras tenere.',kv:'Scimus',z:'gleichzeitig',d:'Wir wissen, dass die Römer viele Länder besitzen.',w:'Infinitiv Präsens (tenere) → gleichzeitig.'},
  {s:'Milites Calgacum fugisse narrant.',kv:'narrant',z:'vorzeitig',d:'Die Soldaten erzählen, dass Calgacus geflohen ist.',w:'Infinitiv Perfekt Aktiv (fugisse) → vorzeitig.'},
  {s:'Britanni libertatem magnum donum esse sciunt.',kv:'sciunt',z:'gleichzeitig',d:'Die Britannier wissen, dass die Freiheit ein großes Geschenk ist.',w:'Infinitiv Präsens (esse) → gleichzeitig.'},
  {s:'Agricola Britannos a Romanis victos esse audit.',kv:'audit',z:'vorzeitig',d:'Agricola hört, dass die Britannier von den Römern besiegt worden sind.',w:'Infinitiv Perfekt Passiv (victos esse) → vorzeitig.'},
