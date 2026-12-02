@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainingscamp Calgacus – Lektion 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e8b84a;--gold2:#f2cf6b;--cream:#f3e9d2;--bg:#0b0d12;--panel:rgba(16,18,25,.9);--line:rgba(232,184,74,.45);--red:#c8423a;--green:#4caf6a;--blue:#7fb3e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"Nunito Sans","Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(6,8,12,.72),rgba(6,8,12,.92)),url(img/bg.jpg) center/cover}
+a{color:var(--gold2)}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,10,14,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+nav .in{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav a:hover,nav a.on{border-color:var(--gold);color:var(--gold2)}
+.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;background:url(img/camp_hero.jpg) center 60%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,8,12,.15),rgba(6,8,12,.35) 45%,rgba(11,13,18,1))}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:0 auto;width:100%;padding:40px 16px 26px}
+.kick{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--gold);font-size:14px}
+h1{font-family:Cinzel,Georgia,serif;font-weight:900;color:var(--gold2);font-size:clamp(36px,6.5vw,72px);line-height:1.02;margin:6px 0 8px;text-shadow:0 3px 0 #3b0a0e,0 0 28px rgba(0,0,0,.7)}
+.hero p{font-size:clamp(16px,2vw,20px);max-width:720px;margin:0}
+main{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+.camps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 10px}
+@media(max-width:860px){.camps{grid-template-columns:repeat(2,1fr)}}
+.camps a{display:block;text-decoration:none;color:var(--cream);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .15s,border-color .15s}
+.camps a:hover{transform:translateY(-3px);border-color:var(--gold)}
+.camps b{display:block;font-family:Cinzel,serif;color:var(--gold2);font-size:17px}
+.camps small{opacity:.85}
+.camps .st{display:block;margin-top:6px;font-size:13px;color:var(--gold)}
+section{margin-top:48px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-h .nr{font-family:Cinzel,serif;font-weight:900;font-size:40px;color:var(--gold);line-height:1;min-width:46px}
+h2{font-family:Cinzel,serif;font-weight:900;color:#fff;font-size:clamp(24px,3.4vw,34px);margin:0}
+.lead{opacity:.9;margin:0 0 16px}
+h3{font-family:Cinzel,serif;color:var(--gold2);font-size:21px;margin:0 0 8px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.la{font-weight:800;color:#fff;font-size:19px}
+.lat{color:var(--gold2);font-weight:800}
+.de{font-style:italic;color:#d9e6f5}
+.ex{background:rgba(255,255,255,.05);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0}
+.br{color:var(--red);font-weight:900;font-size:1.15em}
+.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+.arrow{color:var(--red);font-weight:900}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border:1px solid rgba(232,184,74,.3);padding:6px 8px;text-align:left}
+th{background:rgba(232,184,74,.16);color:var(--gold2)}
+.tip{background:rgba(232,184,74,.1);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:10px 0}
+.tip b{color:var(--gold2)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padding:9px 18px;font-weight:800;margin:4px 6px 4px 0}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
+.opt{display:inline-block;background:rgba(255,255,255,.07);color:var(--cream);border:1.5px solid rgba(232,184,74,.5);border-radius:12px;padding:8px 14px;margin:5px 6px 5px 0;font-weight:700}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{background:rgba(76,175,106,.3);border-color:var(--green)}
+.opt.no{background:rgba(200,66,58,.3);border-color:var(--red)}
+.opt:disabled{cursor:default}
+input[type=text],textarea{font:inherit;width:100%;background:#0e1118;color:#fff;border:1.5px solid rgba(232,184,74,.5);border-radius:10px;padding:9px 12px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:rgba(76,175,106,.18);border:1px solid var(--green)}
+.fb.no{background:rgba(200,66,58,.16);border:1px solid var(--red)}
+.fb.info{background:rgba(127,179,230,.12);border:1px solid var(--blue)}
+.score{float:right;font-weight:800;color:var(--gold2)}
+.hidden{display:none}
+.task{font-size:20px;margin:6px 0 10px}
+.word{display:inline-block;padding:2px 5px;margin:1px;border-radius:6px;border:1px solid transparent;cursor:pointer;font-weight:800;color:#fff;font-size:20px}
+.word:hover{border-color:var(--gold)}
+.word.ok{background:rgba(76,175,106,.35)}
+.word.no{background:rgba(200,66,58,.35)}
+.flip{perspective:1000px;max-width:520px;margin:10px auto}
+.flip .in{position:relative;height:200px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border:2px solid var(--gold)}
+.flip .f{background:linear-gradient(160deg,#1b1f2a,#0f1218);font-family:Cinzel,serif;font-size:30px;color:var(--gold2)}
+.flip .b{background:linear-gradient(160deg,#20160e,#120c08);transform:rotateY(180deg);font-size:22px}
+.portrait{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.portrait img{width:100%;border-radius:16px;border:2px solid var(--line)}
+@media(max-width:720px){.portrait{grid-template-columns:1fr}.portrait img{max-width:280px}}
+.timeline{border-left:3px solid var(--gold);padding-left:16px;margin:8px 0}
+.timeline div{margin:8px 0}
+.timeline b{color:var(--gold2)}
+.bar{height:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--gold);border-radius:999px;padding:1px 9px;margin-right:6px;color:var(--gold2)}
+.banner-img{width:100%;border-radius:16px;border:1.5px solid var(--line);margin:10px 0;display:block}
+@media(max-width:600px){table{display:block;overflow-x:auto}body{font-size:16px}.card{padding:14px}.task{font-size:18px}.word{font-size:18px}}
+footer{text-align:center;opacity:.7;font-size:14px;margin-top:50px}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:800;color:var(--gold2)}
+.small{font-size:15px;opacity:.9}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a href="#start">Start</a><a href="#pc">PC</a><a href="#aci">AcI</a><a href="#formen">Camp Formen</a><a href="#glied">Camp Gliedsätze</a><a href="#uebers">Camp Übersetzung</a><a href="#calgacus">Wer war Calgacus?</a><a href="#vok">Camp Vokabeln</a>
+</div></nav>
+
+<header class="hero" id="start"><div class="in">
+<div class="kick">LATEIN · PRIMA · LEKTION 20</div>
+<h1>Trainingscamp Calgacus</h1>
+<p>Bevor die Kaledonier in die Schlacht ziehen, wird trainiert. Mach es wie sie: Arbeite dich durch die Camps – dann bist du fit für die Klassenarbeit.</p>
+</div></header>
+
+<main>
+<div class="camps">
+<a href="#pc"><b>Zelt der Taktik</b><small>PC und AcI verstehen</small><span class="st" data-st="pcaci"></span></a>
+<a href="#formen"><b>Camp I · Formen</b><small>Konjunktiv Präsens und Perfekt</small><span class="st" data-st="formen"></span></a>
+<a href="#glied"><b>Camp II · Gliedsätze</b><small>Signalwörter erkennen</small><span class="st" data-st="glied"></span></a>
+<a href="#uebers"><b>Camp III · Übersetzung</b><small>Satz für Satz</small><span class="st" data-st="uebers"></span></a>
+<a href="#calgacus"><b>Camp IV · Calgacus</b><small>Wer war er?</small><span class="st" data-st="calg"></span></a>
+<a href="#vok"><b>Camp V · Vokabeln</b><small>Lektion 20</small><span class="st" data-st="vok"></span></a>
+<a href="index.html"><b>Spiele</b><small>Calgacus gegen Rom</small></a>
+<a href="kartrennen.html"><b>Vokabel-Rennen</b><small>Cursus Vocabulorum</small></a>
+</div>
+
+<!-- ================= PC ================= -->
+<section id="pc">
+<div class="sec-h"><span class="nr">⚔</span><h2>Das PC – Participium coniunctum</h2></div>
+<p class="lead">Ein Partizip „hängt“ an einem Bezugswort und stimmt mit ihm in <b>Kasus, Numerus und Genus</b> (KNG) überein. Zusammen bilden sie eine Einheit – die PC-Klammer.</p>
+<div class="grid2">
+<div class="card"><h3>So erkennst du es</h3>
+<div class="ex"><span class="la"><span class="br">[</span>Amici tuba <span class="u">territi</span><span class="br">]</span> statim abeunt.</span><br>
+<span class="small">PPP <span class="lat">territi</span> <span class="arrow">→</span> Bezugswort <span class="lat">Amici</span> (Nom. Pl. m.)</span></div>
+<ol class="small">
+<li>Suche ein <b>PPP</b> (Endung -tus, -sus, -xus …).</li>
+<li>Suche das <b>Bezugswort</b> mit gleicher KNG-Endung.</li>
+<li>Setze die <b>Klammer</b>: Bezugswort … PPP. Was dazwischen steht, gehört dazu.</li>
+<li>Unterstreiche das PPP und ziehe einen <b>Pfeil</b> zum Bezugswort.</li>
+</ol></div>
+<div class="card"><h3>Zeitverhältnis</h3>
+<p>Das PPP ist <b>vorzeitig</b> und <b>passiv</b>: Die Handlung ist schon geschehen, bevor die Handlung des Prädikats beginnt.</p>
+<table><tr><th>Prädikat</th><th>Übersetzung des PPP</th></tr>
+<tr><td>Präsens <span class="lat">abeunt</span></td><td>… erschreckt worden <b>sind</b></td></tr>
+<tr><td>Vergangenheit <span class="lat">abierunt</span></td><td>… erschreckt worden <b>waren</b></td></tr></table>
+<div class="tip"><b>Tipp:</b> „von“ + Person: <span class="lat">a Calgaco missi</span> = von Calgacus geschickt. Ohne Präposition steht das Mittel: <span class="lat">tuba territi</span> = durch die Trompete erschreckt.</div></div>
+</div>
+<div class="card"><h3>Vier Wege, ein PC zu übersetzen</h3>
+<table>
+<tr><th>Möglichkeit</th><th>Beispiel: <span class="lat">Amici tuba territi statim abeunt.</span></th></tr>
+<tr><td><b>1. wörtlich</b> (Partizip bleibt)</td><td class="de">Die durch die Trompete erschreckten Freunde gehen sofort weg.</td></tr>
+<tr><td><b>2. Relativsatz</b></td><td class="de">Die Freunde, die durch die Trompete erschreckt worden sind, gehen sofort weg.</td></tr>
+<tr><td><b>3. adverbialer Gliedsatz</b><br><span class="small">temporal: nachdem · kausal: weil, da · konzessiv: obwohl</span></td><td class="de">Weil die Freunde durch die Trompete erschreckt worden sind, gehen sie sofort weg.</td></tr>
+<tr><td><b>4. Beiordnung</b> (Hauptsatz + und)</td><td class="de">Die Freunde sind durch die Trompete erschreckt worden und gehen deshalb sofort weg.</td></tr>
+</table>
+<div class="tip"><b>Welche Sinnrichtung?</b> Das entscheidet der Zusammenhang. Signal: <span class="lat">tamen</span> (dennoch) im Hauptsatz → <b>obwohl</b>.</div>
+</div>
+
+<div class="card"><h3>PC-Werkstatt <span class="score" id="pcScore"></span></h3>
+<p class="small">Tippe zuerst auf das <b>PPP</b>, dann auf sein <b>Bezugswort</b>. Danach kannst du dir die Übersetzungsmöglichkeiten aufdecken.</p>
+<div id="pcBox"></div>
+<button class="btn ghost" id="pcNext">Nächster Satz</button>
+</div>
+</section>
+
+<!-- ================= AcI ================= -->
+<section id="aci">
+<div class="sec-h"><span class="nr">⚔</span><h2>Der AcI – Accusativus cum infinitivo</h2></div>
+<p class="lead">Ein <b>Akkusativ</b> und ein <b>Infinitiv</b> bilden zusammen eine Einheit. Sie hängen von einem <b>Kopfverb</b> ab.</p>
+<div class="grid2">
+<div class="card"><h3>So erkennst du ihn</h3>
+<div class="ex"><span class="la">Alter <span class="br">[</span>amicum timere<span class="br">]</span> <span class="u">videt</span>.</span><br>
+<span class="de">Der andere sieht, dass der Freund sich fürchtet.</span></div>
+<ol class="small">
+<li>Suche das <b>Kopfverb</b> und unterstreiche es.</li>
+<li>Suche den <b>Infinitiv</b> und den passenden <b>Akkusativ</b>.</li>
+<li>Setze die Klammer um den AcI.</li>
+<li>Übersetze mit einem <b>dass-Satz</b>: Akkusativ → Subjekt, Infinitiv → Prädikat.</li>
+</ol></div>
+<div class="card"><h3>Typische Kopfverben</h3>
+<table><tr><th>Verben des …</th><th>Beispiele</th></tr>
+<tr><td>Sagens</td><td><span class="lat">dicere, narrare, respondere, clamare</span></td></tr>
+<tr><td>Wissens, Denkens</td><td><span class="lat">scire, nescire, putare, credere</span></td></tr>
+<tr><td>Wahrnehmens</td><td><span class="lat">videre, audire, sentire, spectare</span></td></tr>
+<tr><td>Fühlens</td><td><span class="lat">gaudere, dolere</span></td></tr></table>
+<div class="tip"><b>se / sibi</b> im AcI zeigt auf das Subjekt des Kopfverbs: <span class="lat">Calgacus se liberum esse dicit.</span> → <span class="de">Calgacus sagt, dass <b>er</b> frei ist.</span></div></div>
+</div>
+<div class="card"><h3>Zeitverhältnis im AcI</h3>
+<table><tr><th>Infinitiv</th><th>Zeitverhältnis</th><th>Beispiel</th><th>Übersetzung</th></tr>
+<tr><td>Präsens Aktiv</td><td><b>gleichzeitig</b></td><td class="lat">Scitis Romanos semper vincere.</td><td class="de">Ihr wisst, dass die Römer immer siegen.</td></tr>
+<tr><td>Präsens Passiv</td><td><b>gleichzeitig</b></td><td class="lat">Audio Britannos vinci.</td><td class="de">Ich höre, dass die Britannier besiegt werden.</td></tr>
+<tr><td>Perfekt Aktiv</td><td><b>vorzeitig</b></td><td class="lat">Calgacus Romanos multas gentes vicisse dicit.</td><td class="de">Calgacus sagt, dass die Römer viele Völker besiegt haben.</td></tr>
+<tr><td>Perfekt Passiv</td><td><b>vorzeitig</b></td><td class="lat">Audio Britannos victos esse.</td><td class="de">Ich höre, dass die Britannier besiegt worden sind.</td></tr></table>
+<div class="tip"><b>Alternative bei Wahrnehmung:</b> <span class="lat">Alter amicum timere videt.</span> → auch: <span class="de">Der andere sieht den Freund sich fürchten.</span> Im Zweifel ist der dass-Satz immer richtig.</div>
+</div>
+<div class="card"><h3>AcI-Training <span class="score" id="aciScore"></span></h3>
+<p class="small">1. Tippe auf das <b>Kopfverb</b>. 2. Bestimme das <b>Zeitverhältnis</b>. 3. Vergleiche mit der Übersetzung.</p>
+<div id="aciBox"></div>
+<button class="btn ghost" id="aciNext">Nächster Satz</button>
+</div>
+</section>
+
+<!-- ================= FORMEN ================= -->
+<section id="formen">
+<div class="sec-h"><span class="nr">I</span><h2>Camp Formen bilden</h2></div>
+<p class="lead">Konjunktiv Präsens und Konjunktiv Perfekt – so baust du sie.</p>
+<div class="grid2">
+<div class="card"><h3>Konjunktiv Präsens</h3>
+<p class="small">Präsensstamm + <b>Kennvokal</b> + Personalendung. Die a-Konjugation nimmt <b>-e-</b>, alle anderen <b>-a-</b>.</p>
+<table><tr><th>Konjugation</th><th>Aktiv</th><th>Passiv</th></tr>
+<tr><td>a: lauda-re</td><td class="lat">laud-e-m</td><td class="lat">laud-e-r</td></tr>
+<tr><td>e: mone-re</td><td class="lat">mone-a-m</td><td class="lat">mone-a-r</td></tr>
+<tr><td>kons.: duc-ere</td><td class="lat">duc-a-m</td><td class="lat">duc-a-r</td></tr>
+<tr><td>kons. (i): capi-o</td><td class="lat">capi-a-m</td><td class="lat">capi-a-r</td></tr>
+<tr><td>i: audi-re</td><td class="lat">audi-a-m</td><td class="lat">audi-a-r</td></tr></table>
+<p class="small">Endungen Aktiv: -m, -s, -t, -mus, -tis, -nt · Passiv: -r, -ris, -tur, -mur, -mini, -ntur<br>
+Unregelmäßig: <span class="lat">sim, possim, eam, velim</span> (esse, posse, ire, velle)</p></div>
+<div class="card"><h3>Konjunktiv Perfekt</h3>
+<p class="small"><b>Aktiv:</b> Perfektstamm + <b>-erim, -eris, -erit, -erimus, -eritis, -erint</b></p>
+<div class="ex"><span class="lat">vic-erim, vic-eris, vic-erit …</span></div>
+<p class="small"><b>Passiv:</b> PPP + Konjunktiv Präsens von esse: <b>sim, sis, sit, simus, sitis, sint</b></p>
+<div class="ex"><span class="lat">victus, -a, -um sim · victi, -ae, -a simus</span></div>
+<div class="tip"><b>Achtung, Falle!</b> <span class="lat">vicerint</span> (Konj. Perf.) – <span class="lat">vicerunt</span> (Ind. Perf.) – <span class="lat">vicerit</span> (Konj. Perf. oder Futur II).</div></div>
+</div>
+<div class="card"><h3>Trainer <span class="score" id="fScore"></span></h3>
+<div class="small">Modus: <button class="opt" data-fm="praes">nur Präsens</button><button class="opt" data-fm="perf">nur Perfekt</button><button class="opt ok" data-fm="mix">gemischt</button></div>
+<div class="task" id="fTask"></div>
+<input type="text" id="fIn" placeholder="Form eintippen (Passiv Perfekt z. B. „visus sit“)" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div><button class="btn" id="fCheck">Prüfen</button><button class="btn ghost" id="fHelp">Bauanleitung</button><button class="btn ghost" id="fNext">Nächste Form</button></div>
+<div class="fb" id="fFb"></div>
+</div>
+</section>
+
+<!-- ================= GLIEDSÄTZE ================= -->
+<section id="glied">
+<div class="sec-h"><span class="nr">II</span><h2>Camp Gliedsätze</h2></div>
+<p class="lead">Im Konjunktiv-Gliedsatz verrät dir oft ein <b>Signalwort</b> im Hauptsatz oder das <b>Verb</b>, welche Art vorliegt.</p>
+<div class="card"><table>
+<tr><th>Art</th><th>Woran du sie erkennst</th><th>Übersetzung</th></tr>
+<tr><td><b>Konsekutivsatz</b></td><td>Signalwort im Hauptsatz: <span class="lat">tam, ita, sic, tantus, tot</span> + <span class="lat">ut / ut non</span></td><td class="de">so …, dass (nicht)</td></tr>
+<tr><td><b>Begehrsatz</b></td><td>nach Verben des Bittens, Forderns, Ermahnens, Bewirkens: <span class="lat">orare, rogare, monere, poscere, efficere</span> + <span class="lat">ut / ne</span></td><td class="de">dass / zu + Infinitiv · dass nicht</td></tr>
+<tr><td><b>Finalsatz</b></td><td><span class="lat">ut / ne</span> ohne Signalwort und ohne Verb des Bittens: gibt einen <b>Zweck</b> an</td><td class="de">damit, um … zu · damit nicht</td></tr>
+<tr><td><b>ne nach Fürchten</b></td><td><span class="lat">timere, metuere</span> + <span class="lat">ne</span></td><td class="de">fürchten, <b>dass</b></td></tr>
+<tr><td><b>indirekter Fragesatz</b></td><td>Fragewort: <span class="lat">quis, quid, cur, ubi, quot, quantus, utrum … an, -ne</span> nach Verben des Fragens, Wissens, Sagens</td><td class="de">wer, was, warum, wo, wie viele, wie groß, ob … oder, ob</td></tr>
+<tr><td><b>cum-Satz</b></td><td><span class="lat">cum</span> + Konjunktiv; <span class="lat">tamen</span> im Hauptsatz → <b>obwohl</b></td><td class="de">als, nachdem · weil · obwohl</td></tr>
+</table>
+<div class="tip"><b>Zeitverhältnis:</b> Konjunktiv Präsens = <b>gleichzeitig</b> (<span class="lat">quot milites sint</span> – wie viele Soldaten <i>sind</i>), Konjunktiv Perfekt = <b>vorzeitig</b> (<span class="lat">quid Calgacus dixerit</span> – was Calgacus <i>gesagt hat</i>).</div></div>
+<div class="card"><h3>Gliedsatz-Training <span class="score" id="gScore"></span></h3>
+<div class="bar"><i id="gBar"></i></div>
+<div class="task la" id="gTask"></div>
+<div id="gOpts"></div>
+<div><button class="btn ghost" id="gHint">Hinweis</button><button class="btn ghost" id="gNext">Nächster Satz</button></div>
+<div class="fb" id="gFb"></div>
+</div>
+</section>
+
+<!-- ================= ÜBERSETZUNG ================= -->
+<section id="uebers">
+<div class="sec-h"><span class="nr">III</span><h2>Camp Übersetzung</h2></div>
+<p class="lead">Der Text der Übungsarbeit – Satz für Satz. Übersetze erst selbst, hol dir bei Bedarf Hilfen und vergleiche dann.</p>
+<div class="card"><p class="de" style="margin:0">Vor der Schlacht schickt Calgacus zwei Kundschafter los. Sie sollen das Lager der Römer beobachten.</p></div>
+<div id="uBox"></div>
+<div class="card"><h3>So gehst du vor</h3><ol class="small">
+<li>Prädikat suchen und bestimmen.</li><li>Subjekt suchen (Wer oder was?).</li>
+<li>Gliedsätze und Konstruktionen (PC, AcI) einklammern.</li><li>Satzglied für Satzglied übersetzen – dann ins gute Deutsch bringen.</li></ol></div>
+</section>
+
+<!-- ================= CALGACUS ================= -->
+<section id="calgacus">
+<div class="sec-h"><span class="nr">IV</span><h2>Wer war Calgacus?</h2></div>
+<div class="card portrait">
+<img src="img/calgacus.jpg" alt="Calgacus, Anführer der Kaledonier (KI-Bild)">
+<div>
+<p><b>Calgacus</b> war ein Anführer der <b>Kaledonier</b>, eines Verbunds von Stämmen im Norden Britanniens – im heutigen <b>Schottland</b>. Um <b>83/84 n. Chr.</b> stellte er sich mit seinem Heer dem römischen Statthalter <b>Agricola</b> entgegen.</p>
+<p>Alles, was wir über ihn wissen, stammt vom römischen Geschichtsschreiber <b>Tacitus</b>. Tacitus war Agricolas Schwiegersohn und schrieb dessen Lebensbeschreibung. Die berühmte Rede des Calgacus hat Tacitus selbst gestaltet – ein Römer lässt also einen Feind Roms die Römer anklagen.</p>
+<div class="timeline">
+<div><b>43 n. Chr.</b> – Die Römer beginnen, Britannien zu erobern.</div>
+<div><b>77/78 n. Chr.</b> – Agricola wird Statthalter Britanniens und dringt immer weiter nach Norden vor.</div>
+<div><b>83/84 n. Chr.</b> – Schlacht am <b>Mons Graupius</b>: Calgacus’ Heer gegen die Legionen und Hilfstruppen Agricolas.</div>
+<div><b>Ausgang</b> – Die Römer siegen. Tacitus spricht von rund 10 000 gefallenen Kaledoniern. Was aus Calgacus wurde, wissen wir nicht.</div>
+</div></div></div>
+<div class="grid2">
+<div class="card"><h3>Seine Vorwürfe</h3><p>Die Römer rauben, morden und nennen das „Herrschaft“. Sie fordern nichts als Abgaben, Männer und Land. Und:</p>
+<div class="ex"><span class="la">„Ubi solitudinem faciunt, pacem appellant.“</span><br><span class="de">„Wo sie eine Wüste schaffen, nennen sie es Frieden.“</span> <span class="small">(Tacitus)</span></div></div>
+<div class="card"><h3>„Die letzten freien Männer“</h3><p>Die Kaledonier leben am äußersten Rand der bekannten Welt. Alle anderen Stämme Britanniens sind schon unterworfen – sie selbst haben die Sklaverei nie kennengelernt. Hinter ihnen gibt es nur noch das Meer.</p></div>
+<div class="card"><h3>Warum er an den Sieg glaubt</h3><p>Das römische Heer ist aus vielen Völkern zusammengewürfelt (Gallier, Germanen, sogar Britannier als Hilfstruppen). Sie hält nur die Angst zusammen, keine Treue – sie werden abfallen. Die Kaledonier dagegen kämpfen für ihre Freiheit.</p></div>
+<div class="card"><h3>Der Gegner: Agricola</h3><p>Gnaeus Iulius Agricola war Feldherr und Statthalter in Britannien. Er gilt bei Tacitus als tüchtiger, gerechter Römer – Calgacus’ Rede zeigt die andere Seite der römischen Herrschaft.</p></div>
+</div>
+<div class="card"><h3>Quiz <span class="score" id="cScore"></span></h3><div id="cBox"></div><button class="btn ghost" id="cNext">Nächste Frage</button></div>
+</section>
+
+<!-- ================= VOKABELN ================= -->
+<section id="vok">
+<div class="sec-h"><span class="nr">V</span><h2>Camp Vokabeln</h2></div>
+<p class="lead">Alle Lern- und Wiederholungswörter der Lektion 20. Wähle Karteikarten oder Quiz.</p>
+<div class="card">
+<div><button class="opt ok" data-vm="karten">Karteikarten</button><button class="opt" data-vm="quiz">Quiz</button>
+<span class="small" style="margin-left:8px">Liste: </span><button class="opt ok" data-vl="lern">Lernwörter</button><button class="opt" data-vl="wdh">Wiederholung</button><button class="opt" data-vl="alle">alle</button></div>
+<div id="vKarten">
+<div class="small" id="vInfo" style="text-align:center;margin-top:8px"></div>
+<div class="flip" id="vCard"><div class="in"><div class="f" id="vF"></div><div class="b" id="vB"></div></div></div>
+<div style="text-align:center"><button class="btn" id="vKann">Kann ich ✓</button><button class="btn ghost" id="vNoch">Noch üben</button></div>
+</div>
+<div id="vQuiz" class="hidden">
+<span class="score" id="vScore"></span>
+<div class="task" style="font-family:Cinzel,serif;color:var(--gold2);font-size:28px" id="vQ"></div>
+<div id="vOpts"></div><div class="fb" id="vFb"></div>
+<button class="btn ghost" id="vNext">Nächstes Wort</button>
+</div></div>
+</section>
+
+<footer>Latein am Gymnasium St. Ursula Dorsten · Bilder: KI-generiert (Gemini)</footer>
+</main>
+
+<script>
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('camp20_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('camp20_'+k,JSON.stringify(v))}catch(e){}}};
+const stats=store.get('stats',{});
+function punkt(camp,ok){const s=stats[camp]||{r:0,n:0};s.n++;if(ok)s.r++;stats[camp]=s;store.set('stats',stats);zeigeStats()}
+function zeigeStats(){$$('[data-st]').forEach(e=>{const s=stats[e.dataset.st];e.textContent=s?`★ ${s.r} von ${s.n} richtig`:'noch nicht trainiert'})}
+zeigeStats();
+const norm=s=>s.toLowerCase().replace(/[āēīōū]/g,c=>({ā:'a',ē:'e',ī:'i',ō:'o',ū:'u'})[c]).replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- PC-Werkstatt ---------- */
+const PC=[
+ {s:'Amici tuba territi statim abeunt.',ppp:'territi',bez:'Amici',kl:[0,2],m:['Die durch die Trompete erschreckten Freunde gehen sofort weg.','Die Freunde, die durch die Trompete erschreckt worden sind, gehen sofort weg.','Weil die Freunde durch die Trompete erschreckt worden sind, gehen sie sofort weg. (kausal)','Die Freunde sind durch die Trompete erschreckt worden und gehen deshalb sofort weg.']},
+ {s:'Duo Britanni a Calgaco missi prope castra sedent.',ppp:'missi',bez:'Britanni',kl:[0,4],m:['Zwei von Calgacus geschickte Britannier sitzen nahe beim Lager.','Zwei Britannier, die von Calgacus geschickt worden sind, sitzen nahe beim Lager.','Nachdem zwei Britannier von Calgacus geschickt worden sind, sitzen sie nahe beim Lager. (temporal)','Zwei Britannier sind von Calgacus geschickt worden und sitzen nun nahe beim Lager.']},
+ {s:'Agricola milites in castra vocatos monet.',ppp:'vocatos',bez:'milites',kl:[1,4],m:['Agricola ermahnt die ins Lager gerufenen Soldaten.','Agricola ermahnt die Soldaten, die ins Lager gerufen worden sind.','Nachdem die Soldaten ins Lager gerufen worden sind, ermahnt Agricola sie. (temporal)','Die Soldaten sind ins Lager gerufen worden und Agricola ermahnt sie.']},
+ {s:'Britanni a Romanis victi tamen non fugiunt.',ppp:'victi',bez:'Britanni',kl:[0,3],m:['Die von den Römern besiegten Britannier fliehen dennoch nicht.','Die Britannier, die von den Römern besiegt worden sind, fliehen dennoch nicht.','Obwohl die Britannier von den Römern besiegt worden sind, fliehen sie dennoch nicht. (konzessiv – Signal: tamen)','Die Britannier sind von den Römern besiegt worden, fliehen aber dennoch nicht.']},
+ {s:'Filius a patre monitus statim abit.',ppp:'monitus',bez:'Filius',kl:[0,3],m:['Der vom Vater ermahnte Sohn geht sofort weg.','Der Sohn, der vom Vater ermahnt worden ist, geht sofort weg.','Weil der Sohn vom Vater ermahnt worden ist, geht er sofort weg. (kausal)','Der Sohn ist vom Vater ermahnt worden und geht sofort weg.']},
+ {s:'Britanni oppida a Romanis capta spectant.',ppp:'capta',bez:'oppida',kl:[1,4],m:['Die Britannier betrachten die von den Römern eroberten Städte.','Die Britannier betrachten die Städte, die von den Römern erobert worden sind.','– (Ein Gliedsatz passt hier kaum: Das PC beschreibt nur die Städte.)','Die Städte sind von den Römern erobert worden und die Britannier betrachten sie.']}];
+const PCLAB=['1. wörtlich','2. Relativsatz','3. Gliedsatz','4. Beiordnung'];
+let pcI=-1,pcSt=0,pcR=0,pcN=0;const pcOrder=shuf(PC.map((_,i)=>i));
+function pcNeu(){pcI=(pcI+1)%PC.length;const p=PC[pcOrder[pcI]];pcSt=0;
+ const w=p.s.replace('.','').split(' ');
+ $('#pcBox').innerHTML=`<div class="task" id="pcS">${w.map((x,i)=>`<span class="word" data-i="${i}">${x}</span>`).join(' ')}.</div><div class="fb info show" id="pcMsg">Tippe auf das PPP.</div><div id="pcM" class="hidden">${p.m.map((m,i)=>`<details><summary>${PCLAB[i]}</summary><p class="de">${m}</p></details>`).join('')}</div>`;
+ $$('#pcS .word').forEach(el=>el.onclick=()=>{const t=el.textContent;
+  if(pcSt===0){if(t===p.ppp){el.classList.add('ok');el.classList.add('u');pcSt=1;$('#pcMsg').textContent='Richtig, das PPP! Jetzt das Bezugswort (gleiche KNG-Endung).'}else{el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600);$('#pcMsg').textContent='Das ist kein PPP. Achte auf -tus, -sus, -xus …'}}
+  else if(pcSt===1){if(t===p.bez){el.classList.add('ok');pcSt=2;const ws=$$('#pcS .word');ws[p.kl[0]].insertAdjacentHTML('beforebegin','<span class="br">[</span>');ws[p.kl[1]].insertAdjacentHTML('afterend','<span class="br">]</span>');
+    $('#pcMsg').innerHTML=`Super! <span class="lat">${p.ppp}</span> <span class="arrow">→</span> <span class="lat">${p.bez}</span>. Die Klammer steht. Jetzt die Übersetzungen aufdecken:`;$('#pcM').classList.remove('hidden');pcN++;pcR++;punkt('pcaci',true);$('#pcScore').textContent=`${pcR} / ${pcN}`}
+   else{el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600);$('#pcMsg').textContent=`Passt nicht. Welches Wort stimmt in KNG mit „${p.ppp}“ überein?`}}});
+}
+$('#pcNext').onclick=pcNeu;pcNeu();
+
+/* ---------- AcI-Training ---------- */
+const ACI=[
+ {s:'Alter amicum timere videt.',kv:'videt',z:'gleichzeitig',d:'Der andere sieht, dass der Freund sich fürchtet.',w:'Infinitiv Präsens (timere) → gleichzeitig.'},
+ {s:'Calgacus Romanos multas gentes vicisse dicit.',kv:'dicit',z:'vorzeitig',d:'Calgacus sagt, dass die Römer viele Völker besiegt haben.',w:'Infinitiv Perfekt Aktiv (vicisse) → vorzeitig.'},
+ {s:'Scitis Romanos semper vincere.',kv:'Scitis',z:'gleichzeitig',d:'Ihr wisst, dass die Römer immer siegen.',w:'Infinitiv Präsens (vincere) → gleichzeitig.'},
+ {s:'Milites Calgacum fugisse narrant.',kv:'narrant',z:'vorzeitig',d:'Die Soldaten erzählen, dass Calgacus geflohen ist.',w:'Infinitiv Perfekt Aktiv (fugisse) → vorzeitig.'},
+ {s:'Britanni libertatem magnum donum esse sciunt.',kv:'sciunt',z:'gleichzeitig',d:'Die Britannier wissen, dass die Freiheit ein großes Geschenk ist.',w:'Infinitiv Präsens (esse) → gleichzeitig.'},
+ {s:'Agricola Britannos a Romanis victos esse audit.',kv:'audit',z:'vorzeitig',d:'Agricola hört, dass die Britannier von den Römern besiegt worden sind.',w:'Infinitiv Perfekt Passiv (victos esse) → vorzeitig.'},
+ {s:'Calgacus se liberum esse dicit.',kv:'dicit',z:'gleichzeitig',d:'Calgacus sagt, dass er frei ist.',w:'Infinitiv Präsens (esse) → gleichzeitig. se → er (Calgacus selbst).'},
+ {s:'Unus miles Britannos mox venire audit.',kv:'audit',z:'gleichzeitig',d:'Ein Soldat hört, dass die Britannier bald kommen.',w:'Infinitiv Präsens (venire) → gleichzeitig.'}];
+let aI=-1,aR=0,aN=0;const aOrder=shuf(ACI.map((_,i)=>i));
+function aciNeu(){aI=(aI+1)%ACI.length;const a=ACI[aOrder[aI]];let st=0,fehler=false;
+ const w=a.s.replace('.','').split(' ');
+ $('#aciBox').innerHTML=`<div class="task" id="aS">${w.map(x=>`<span class="word">${x}</span>`).join(' ')}.</div><div id="aZ" class="hidden">Zeitverhältnis: <button class="opt" data-z="gleichzeitig">gleichzeitig</button><button class="opt" data-z="vorzeitig">vorzeitig</button></div><div class="fb info show" id="aMsg">Tippe auf das Kopfverb.</div>`;
+ $$('#aS .word').forEach(el=>el.onclick=()=>{if(st)return;if(el.textContent===a.kv){el.classList.add('ok','u');st=1;$('#aMsg').textContent='Richtig! Und das Zeitverhältnis?';$('#aZ').classList.remove('hidden')}else{fehler=true;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600);$('#aMsg').textContent='Das ist nicht das Kopfverb. Welches Verb leitet den AcI ein (sagen, wissen, sehen …)?'}});
+ $$('#aZ .opt').forEach(b=>b.onclick=()=>{if(st!==1)return;st=2;const ok=b.dataset.z===a.z;b.classList.add(ok?'ok':'no');if(!ok)fehler=true;
+  aN++;if(!fehler)aR++;punkt('pcaci',!fehler);$('#aciScore').textContent=`${aR} / ${aN}`;
+  $('#aMsg').className='fb show '+(ok?'ok':'no');$('#aMsg').innerHTML=`${ok?'Richtig!':'Leider falsch.'} ${a.w}<br><span class="de">${a.d}</span>`});
+}
+$('#aciNext').onclick=aciNeu;aciNeu();
+
+/* ---------- Formen-Trainer ---------- */
+// k: a,e,k,ki,i,irr · p: Präsensstamm · pf: Perfektstamm · ppp (m. Sg.) · pass: Passiv möglich
+const V=[
+ {inf:'spectare',k:'a',p:'spect',pf:'spectav',ppp:'spectatus',pass:1},{inf:'vocare',k:'a',p:'voc',pf:'vocav',ppp:'vocatus',pass:1},
+ {inf:'laudare',k:'a',p:'laud',pf:'laudav',ppp:'laudatus',pass:1},{inf:'superare',k:'a',p:'super',pf:'superav',ppp:'superatus',pass:1},
+ {inf:'liberare',k:'a',p:'liber',pf:'liberav',ppp:'liberatus',pass:1},{inf:'clamare',k:'a',p:'clam',pf:'clamav',ppp:'clamatus',pass:0},
+ {inf:'dare',k:'a',p:'d',pf:'ded',ppp:'datus',pass:1},
+ {inf:'monere',k:'e',p:'mone',pf:'monu',ppp:'monitus',pass:1},{inf:'tenere',k:'e',p:'tene',pf:'tenu',ppp:'tentus',pass:1},
+ {inf:'terrere',k:'e',p:'terre',pf:'terru',ppp:'territus',pass:1},{inf:'videre',k:'e',p:'vide',pf:'vid',ppp:'visus',pass:1},
+ {inf:'habere',k:'e',p:'habe',pf:'habu',ppp:'habitus',pass:1},{inf:'tacere',k:'e',p:'tace',pf:'tacu',ppp:'',pass:0},
+ {inf:'dicere',k:'k',p:'dic',pf:'dix',ppp:'dictus',pass:1},{inf:'ducere',k:'k',p:'duc',pf:'dux',ppp:'ductus',pass:1},
+ {inf:'mittere',k:'k',p:'mitt',pf:'mis',ppp:'missus',pass:1},{inf:'vincere',k:'k',p:'vinc',pf:'vic',ppp:'victus',pass:1},
+ {inf:'relinquere',k:'k',p:'relinqu',pf:'reliqu',ppp:'relictus',pass:1},{inf:'defendere',k:'k',p:'defend',pf:'defend',ppp:'defensus',pass:1},
+ {inf:'legere',k:'k',p:'leg',pf:'leg',ppp:'lectus',pass:1},{inf:'ponere',k:'k',p:'pon',pf:'posu',ppp:'positus',pass:1},
+ {inf:'capere',k:'ki',p:'capi',pf:'cep',ppp:'captus',pass:1},{inf:'accipere',k:'ki',p:'accipi',pf:'accep',ppp:'acceptus',pass:1},
+ {inf:'rapere',k:'ki',p:'rapi',pf:'rapu',ppp:'raptus',pass:1},{inf:'facere',k:'ki',p:'faci',pf:'fec',ppp:'',pass:0},
+ {inf:'audire',k:'i',p:'audi',pf:'audiv',ppp:'auditus',pass:1},{inf:'venire',k:'i',p:'veni',pf:'ven',ppp:'',pass:0},
+ {inf:'scire',k:'i',p:'sci',pf:'sciv',ppp:'scitus',pass:0},
+ {inf:'esse',k:'irr',praes:['sim','sis','sit','simus','sitis','sint'],pf:'fu',pass:0},{inf:'posse',k:'irr',praes:['possim','possis','possit','possimus','possitis','possint'],pf:'potu',pass:0},
+ {inf:'ire',k:'irr',praes:['eam','eas','eat','eamus','eatis','eant'],pf:'i',pass:0},{inf:'velle',k:'irr',praes:['velim','velis','velit','velimus','velitis','velint'],pf:'volu',pass:0}];
+const PERS=['1. Person Singular','2. Person Singular','3. Person Singular','1. Person Plural','2. Person Plural','3. Person Plural'];
+const EA=['m','s','t','mus','tis','nt'],EP=['r','ris','tur','mur','mini','ntur'],EPF=['erim','eris','erit','erimus','eritis','erint'],SIM=['sim','sis','sit','simus','sitis','sint'];
+const KNAME={a:'a-Konjugation',e:'e-Konjugation',k:'konsonantische Konjugation',ki:'konsonantische Konjugation (i-Erweiterung)',i:'i-Konjugation',irr:'unregelmäßiges Verb'};
+function bilde(v,t,pers,pass){
+ if(t==='praes'){
+  if(v.k==='irr')return{f:[v.praes[pers]],h:`${v.inf} ist unregelmäßig: Konj. Präsens ${v.praes.join(', ')}.`};
+  const kv=v.k==='a'?'e':'a';const stamm=v.k==='a'?v.p:v.p;const f=stamm+kv+(pass?EP[pers]:EA[pers]);
+  return{f:[f],h:`${KNAME[v.k]}: Stamm <span class="lat">${stamm}-</span> + Kennvokal <b>-${kv}-</b> + Endung <b>-${pass?EP[pers]:EA[pers]}</b> → <span class="lat">${stamm}-${kv}-${pass?EP[pers]:EA[pers]}</span>${v.k==='a'?' (das a des Stamms fällt weg)':''}`};}
+ if(!pass){const f=v.pf+EPF[pers];return{f:[f],h:`Perfektstamm <span class="lat">${v.pf}-</span> (von ${v.inf}) + <b>-${EPF[pers]}</b> → <span class="lat">${f}</span>`};}
+ const st=v.ppp.slice(0,-2),pl=pers>2;const end=pl?['i','ae','a']:['us','a','um'];
+ return{f:end.map(e=>st+e+' '+SIM[pers]),h:`PPP <span class="lat">${st}${pl?'i, -ae, -a':'us, -a, -um'}</span> + <b>${SIM[pers]}</b> (Konj. Präs. von esse) → <span class="lat">${st}${end[0]} ${SIM[pers]}</span>`};}
+let fMode='mix',fCur=null,fR=0,fN=0,fDone=false;
+function fNeu(){const v=V[Math.random()*V.length|0];const t=fMode==='mix'?(Math.random()<.5?'praes':'perf'):fMode;
+ const pass=v.pass&&Math.random()<.4;const pers=Math.random()*6|0;fCur={v,t,pass,pers,...bilde(v,t,pers,pass)};fDone=false;
+ $('#fTask').innerHTML=`<span class="lat">${v.inf}</span> → ${PERS[pers]} · Konjunktiv <b>${t==='praes'?'Präsens':'Perfekt'}</b> · ${pass?'Passiv':'Aktiv'}`;
+ $('#fIn').value='';$('#fFb').className='fb';$('#fIn').focus({preventScroll:true});}
+$('#fCheck').onclick=()=>{if(!fCur)return;const ein=norm($('#fIn').value);if(!ein)return;const ok=fCur.f.some(f=>norm(f)===ein);
+ if(!fDone){fN++;if(ok)fR++;punkt('formen',ok);fDone=true;$('#fScore').textContent=`${fR} / ${fN}`}
+ $('#fFb').className='fb show '+(ok?'ok':'no');$('#fFb').innerHTML=(ok?'<b>Richtig!</b> ':'<b>Noch nicht.</b> Richtig: <span class="lat">'+fCur.f[0]+'</span><br>')+fCur.h;};
+$('#fIn').addEventListener('keydown',e=>{if(e.key==='Enter'){fDone?fNeu():$('#fCheck').click()}});
+$('#fHelp').onclick=()=>{$('#fFb').className='fb show info';$('#fFb').innerHTML='<b>Bauanleitung:</b> '+fCur.h.replace(/→ <span class="lat">[^<]*<\/span>[^<]*$/,'→ ?')};
+$('#fNext').onclick=fNeu;
+$$('[data-fm]').forEach(b=>b.onclick=()=>{fMode=b.dataset.fm;$$('[data-fm]').forEach(x=>x.classList.toggle('ok',x===b));fNeu()});
+fNeu();
+
+/* ---------- Gliedsätze ---------- */
+const ART=['indirekter Fragesatz','Begehrsatz','Finalsatz','Konsekutivsatz','ne nach Fürchten','cum-Satz'];
+const G=[
+ ['Videsne, quot milites in castris sint?',0,'Fragewort quot nach videre','Siehst du, wie viele Soldaten im Lager sind?'],
+ ['Calgacus enim nos orat, ut castra spectemus.',1,'orare (bitten) + ut','Calgacus bittet uns nämlich, das Lager zu beobachten.'],
+ ['Romani tam stulti sunt, ut nos non videant.',3,'tam … ut','Die Römer sind so dumm, dass sie uns nicht sehen.'],
+ ['Amici statim abeunt, ne capiantur.',2,'ne ohne Verb des Bittens oder Fürchtens: Zweck','Die Freunde gehen sofort weg, damit sie nicht gefangen werden.'],
+ ['Timeo, ne a Romanis capiamur.',4,'timere + ne','Ich fürchte, dass wir von den Römern gefangen werden.'],
+ ['Cum hostes multi sint, tamen non fugiemus.',5,'cum + Konjunktiv, tamen → obwohl','Obwohl die Feinde zahlreich sind, werden wir dennoch nicht fliehen.'],
+ ['Scitis, quid Romani in aliis provinciis fecerint.',0,'Fragewort quid nach scire','Ihr wisst, was die Römer in anderen Provinzen getan haben.'],
+ ['Agricola nos monet, ut vigilias bene agamus.',1,'monere (ermahnen) + ut','Agricola ermahnt uns, gut Wache zu halten.'],
+ ['Milites tam laeti sunt, ut cantent et rideant.',3,'tam … ut','Die Soldaten sind so froh, dass sie singen und lachen.'],
+ ['Britanni arma capiunt, ut patriam defendant.',2,'ut ohne Signalwort: Zweck','Die Britannier ergreifen die Waffen, um die Heimat zu verteidigen.'],
+ ['Nemo scit, ubi Calgacus se occultaverit.',0,'Fragewort ubi nach scire','Niemand weiß, wo Calgacus sich versteckt hat.'],
+ ['Cogitate, utrum liberi an servi esse velitis!',0,'utrum … an','Überlegt, ob ihr Freie oder Sklaven sein wollt!'],
+ ['Romani ita pugnant, ut hostes fugiant.',3,'ita … ut','Die Römer kämpfen so, dass die Feinde fliehen.'],
+ ['Calgacus timet, ne Britanni patriam deserant.',4,'timere + ne','Calgacus fürchtet, dass die Britannier die Heimat im Stich lassen.'],
+ ['Tanta est auctoritas Calgaci, ut omnes ei pareant.',3,'tantus … ut','So groß ist das Ansehen des Calgacus, dass alle ihm gehorchen.'],
+ ['Dux a militibus poscit, ut fortiter pugnent.',1,'poscere (fordern) + ut','Der Anführer fordert von den Soldaten, dass sie tapfer kämpfen.'],
+ ['Agricola milites mittit, ut castra Britannorum spectent.',2,'ut ohne Signalwort: Zweck','Agricola schickt Soldaten, damit sie das Lager der Britannier beobachten.'],
+ ['Cum Romani venerint, Britanni arma capiunt.',5,'cum + Konjunktiv Perfekt (vorzeitig)','Weil (Nachdem) die Römer gekommen sind, greifen die Britannier zu den Waffen.'],
+ ['Calgacus quaerit, quot milites Romani habeant.',0,'Fragewort quot nach quaerere','Calgacus fragt, wie viele Soldaten die Römer haben.'],
+ ['Britanni nos rogant, ne patriam deseramus.',1,'rogare (bitten) + ne','Die Britannier bitten uns, die Heimat nicht im Stich zu lassen.']];
+let gI=-1,gR=0,gN=0,gDone=false;const gOrder=shuf(G.map((_,i)=>i));
+function gNeu(){gI=(gI+1)%G.length;const g=G[gOrder[gI]];gDone=false;$('#gTask').textContent=g[0];$('#gFb').className='fb';
+ $('#gOpts').innerHTML=ART.map((a,i)=>`<button class="opt" data-a="${i}">${a}</button>`).join('');
+ $('#gBar').style.width=(100*gI/G.length)+'%';
+ $$('#gOpts .opt').forEach(b=>b.onclick=()=>{if(gDone)return;gDone=true;const ok=+b.dataset.a===g[1];b.classList.add(ok?'ok':'no');$$('#gOpts .opt')[g[1]].classList.add('ok');
+  gN++;if(ok)gR++;punkt('glied',ok);$('#gScore').textContent=`${gR} / ${gN}`;
+  $('#gFb').className='fb show '+(ok?'ok':'no');$('#gFb').innerHTML=`${ok?'<b>Richtig!</b>':'<b>Leider falsch.</b> Es ist ein <b>'+ART[g[1]]+'</b>.'} Signal: <span class="lat">${g[2]}</span><br><span class="de">${g[3]}</span>`});}
+$('#gHint').onclick=()=>{const g=G[gOrder[gI]];if(gDone)return;$('#gFb').className='fb show info';$('#gFb').innerHTML='<b>Hinweis:</b> Achte auf '+(g[1]===0?'ein <b>Fragewort</b> am Anfang des Gliedsatzes.':g[1]===3?'ein <b>Signalwort</b> im Hauptsatz (so …).':g[1]===1?'das <b>Verb im Hauptsatz</b>: Wird gebeten, gefordert oder ermahnt?':g[1]===2?'den <b>Zweck</b>: Wozu geschieht die Handlung? Ein Verb des Bittens fehlt.':g[1]===4?'das <b>Verb im Hauptsatz</b>: Drückt es Angst aus?':'das <b>Einleitewort</b> und auf <span class="lat">tamen</span>.')};
+$('#gNext').onclick=gNeu;gNeu();
+
+/* ---------- Übersetzung ---------- */
+const U=[
+ ['Duo Britanni a Calgaco missi prope castra Romanorum sedent.','Zwei von Calgacus geschickte Britannier sitzen nahe beim Lager der Römer.',['Prädikat: <span class="lat">sedent</span> (3. Pl.)','PC: <span class="br">[</span>Duo Britanni a Calgaco <span class="u">missi</span><span class="br">]</span> → Bezugswort Britanni','<span class="lat">a</span> + Abl. = von · <span class="lat">prope</span> + Akk. = nahe bei']],
+ ['Unus amicum rogat: „Videsne, quot milites in castris sint?','Einer fragt den Freund: „Siehst du, wie viele Soldaten im Lager sind?',['<span class="lat">-ne</span> macht den Satz zur Frage (nicht übersetzen)','<span class="lat">quot … sint</span>: indirekter Fragesatz, Konj. Präsens → gleichzeitig: „wie viele … sind“']],
+ ['Timeo, ne a Romanis capiamur.','Ich fürchte, dass wir von den Römern gefangen werden.',['<span class="lat">timere, ne</span> = fürchten, <b>dass</b>','<span class="lat">capiamur</span>: 1. Pl. Konj. Präsens Passiv']],
+ ['Alter amicum timere videt: „Tace!','Der andere sieht, dass der Freund sich fürchtet: „Schweig!',['AcI: <span class="br">[</span>amicum timere<span class="br">]</span>, Kopfverb <span class="lat u">videt</span>','Infinitiv Präsens → gleichzeitig · <span class="lat">tace</span> = Imperativ']],
+ ['Cum hostes multi sint, tamen non fugiemus.','Obwohl die Feinde zahlreich sind, werden wir dennoch nicht fliehen.',['<span class="lat">cum</span> + Konjunktiv und <span class="lat">tamen</span> → <b>obwohl</b>','<span class="lat">fugiemus</span>: Futur!']],
+ ['Calgacus enim nos orat, ut castra spectemus.','Calgacus bittet uns nämlich, das Lager zu beobachten.',['<span class="lat">orare</span> + ut → Begehrsatz: „dass …“ oder „zu + Infinitiv“','<span class="lat">enim</span> = nämlich (steht an 2. Stelle)']],
+ ['Romani tam stulti sunt, ut nos non videant.','Die Römer sind so dumm, dass sie uns nicht sehen.',['<span class="lat">tam … ut</span> → Konsekutivsatz: „so …, dass“']],
+ ['Subito tuba sonat.','Plötzlich ertönt eine Trompete.',['<span class="lat">subito</span> = plötzlich · <span class="lat">sonare</span> = ertönen']],
+ ['Amici tuba territi statim abeunt, ne capiantur.','Die durch die Trompete erschreckten Freunde gehen sofort weg, damit sie nicht gefangen werden.',['PC: <span class="br">[</span>Amici tuba <span class="u">territi</span><span class="br">]</span> · <span class="lat">tuba</span> = Ablativ: durch die Trompete','<span class="lat">ne</span> + Konj. ohne Verb des Fürchtens → Finalsatz: „damit nicht“']]];
+$('#uBox').innerHTML=U.map((u,i)=>`<div class="card"><div class="la">${i+1}. ${u[0]}</div>
+<textarea rows="2" placeholder="Deine Übersetzung …" style="margin:10px 0"></textarea>
+<button class="btn ghost" data-uh="${i}">Hilfe</button><button class="btn" data-ul="${i}">Lösung zeigen</button>
+<div class="fb info" id="uh${i}">${u[2].map(x=>'• '+x).join('<br>')}</div>
+<div class="fb ok" id="ul${i}"><span class="de">${u[1]}</span><br><span class="small">Wie lief es? </span><button class="opt" data-ur="${i}" data-ok="1">Hatte ich richtig</button><button class="opt" data-ur="${i}" data-ok="0">Muss ich üben</button></div></div>`).join('');
+$$('[data-uh]').forEach(b=>b.onclick=()=>$('#uh'+b.dataset.uh).classList.toggle('show'));
+$$('[data-ul]').forEach(b=>b.onclick=()=>$('#ul'+b.dataset.ul).classList.add('show'));
+$$('[data-ur]').forEach(b=>b.onclick=()=>{const box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;b.classList.add(b.dataset.ok==='1'?'ok':'no');punkt('uebers',b.dataset.ok==='1')});
+
+/* ---------- Calgacus-Quiz ---------- */
+const C=[
+ ['Wer war Calgacus?',['Anführer der Kaledonier im Norden Britanniens','Römischer Statthalter in Britannien','Gallischer König','Geschichtsschreiber in Rom'],0],
+ ['Wo lebten die Kaledonier?',['Im heutigen Schottland','In Gallien','In Germanien','In Ägypten'],0],
+ ['Gegen wen kämpfte Calgacus?',['Gegen die Römer unter Agricola','Gegen Caesar','Gegen die Germanen','Gegen Hannibal'],0],
+ ['Wie heißt die Schlacht (83/84 n. Chr.)?',['Schlacht am Mons Graupius','Schlacht bei Cannae','Schlacht im Teutoburger Wald','Schlacht bei Alesia'],0],
+ ['Woher wissen wir von Calgacus?',['Vom Geschichtsschreiber Tacitus, Agricolas Schwiegersohn','Von Inschriften der Kaledonier','Aus Calgacus’ eigenem Tagebuch','Aus Caesars „Gallischem Krieg“'],0],
+ ['Was nennen die Römer laut Calgacus „Frieden“?',['Die Wüste, die sie hinterlassen','Einen Vertrag mit den Britanniern','Den Abzug ihrer Legionen','Ein großes Fest in Rom'],0],
+ ['Warum sind die Kaledonier „die letzten freien Männer“?',['Alle anderen Stämme sind unterworfen; sie leben am Rand der Welt und kennen keine Sklaverei','Sie haben die Römer schon oft besiegt','Sie haben das römische Bürgerrecht','Sie wohnen in Rom'],0],
+ ['Warum glaubt Calgacus an den Sieg?',['Das römische Heer ist zusammengewürfelt und hält nur aus Angst zusammen','Die Römer haben keine Waffen','Die Kaledonier sind zehnmal so viele','Agricola ist krank'],0],
+ ['Wie ging die Schlacht aus?',['Die Römer siegten','Die Kaledonier siegten','Unentschieden, beide zogen ab','Sie fand nie statt'],0]];
+let cI=-1,cR=0,cN=0;const cOrder=shuf(C.map((_,i)=>i));
+function cNeu(){cI=(cI+1)%C.length;const c=C[cOrder[cI]];let done=false;const opts=shuf(c[1].map((t,i)=>({t,ok:i===c[2]})));
+ $('#cBox').innerHTML=`<div class="task">${c[0]}</div>${opts.map((o,i)=>`<button class="opt" data-c="${i}" style="display:block;width:100%;text-align:left">${o.t}</button>`).join('')}<div class="fb" id="cFb"></div>`;
+ $$('#cBox .opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.c];b.classList.add(o.ok?'ok':'no');$$('#cBox .opt').forEach((x,i)=>{if(opts[i].ok)x.classList.add('ok')});
+  cN++;if(o.ok)cR++;punkt('calg',o.ok);$('#cScore').textContent=`${cR} / ${cN}`;$('#cFb').className='fb show '+(o.ok?'ok':'no');$('#cFb').textContent=o.ok?'Richtig!':'Leider falsch – die richtige Antwort ist grün markiert.'});}
+$('#cNext').onclick=cNeu;cNeu();
+
+/* ---------- Vokabeln ---------- */
+const LERN=[["praeesse (m. Dat.)","leiten, an der Spitze stehen"],["obses","die Geisel"],["prīnceps","der erste, der führende Mann, der Kaiser"],["quantus","wie groß, wie viel"],["plēbs","das (einfache) Volk"],["rapere","rauben, wegreißen, wegführen"],["auctōritās","das Ansehen, der Einfluss, die Macht"],["contendere","eilen, sich anstrengen, kämpfen, behaupten"],["-ne (im indir. Fragesatz)","ob"],["nihil nisī","nichts als, nur"],["pōscere","fordern, verlangen"],["cum (m. Konj.)","als, nachdem, weil, obwohl, während (dagegen)"],["terra","die Erde, das Land"],["ut (m. Konj.)","dass, sodass, damit, um … zu"],["īnsidiae","die Falle, das Attentat, die Hinterlist"],["cōnscrībere","aufschreiben, verfassen"],["mīlitēs cōnscrībere","Soldaten anwerben"],["amīcitia","die Freundschaft"],["auxilia","die Hilfstruppen"],["iungere","verbinden, vereinigen"],["dux","der Anführer, die Anführerin"],["nē (nach Fürchten / Hindern)","dass"],["timēre, nē","fürchten, dass"],["facile","leicht (zu tun), einfach"],["dēserere","verlassen, im Stich lassen"],["frequēns","häufig, zahlreich"],["nē (Subj. m. Konj.)","dass nicht, damit nicht"],["vīcus","das Dorf, die Gasse"],["ēgregius","ausgezeichnet, hervorragend"],["gerere","führen, ausführen, tragen"],["utrum … an","ob … oder"],["servitūs","die Sklaverei"],["lībertās","die Freiheit"],["efficere","bewirken, herstellen"],["cupiditās (m. Gen.)","das Verlangen (nach), die Leidenschaft"],["addūcere","heranführen, veranlassen"],["dēficere (ā m. Abl.)","fehlen, verlassen, abnehmen, abfallen (von)"],["castra","das Lager"],["Britannia","Britannien"]];
+const WDH=[["victor","der Sieger"],["gēns","der Stamm, die Familie, das Volk"],["quaerere","fragen, suchen, erwerben wollen"],["quoque (nachgestellt)","auch"],["quidem","freilich, gewiss, wenigstens"],["scelus","das Verbrechen"],["ultimus","der (die, das) äußerste, entfernteste, letzte"],["proelium","der Kampf, die Schlacht"]];
+let vListe='lern',vModus='karten',vStapel=[],vAkt=null,vR=0,vN=0;
+const vWoerter=()=>vListe==='lern'?LERN:vListe==='wdh'?WDH:LERN.concat(WDH);
+function vMisch(){vStapel=shuf(vWoerter());vNeu()}
+function vNeu(){if(vModus==='karten'){if(!vStapel.length){$('#vF').textContent='Geschafft! ✓';$('#vB').textContent='Alle Karten gekonnt.';$('#vInfo').textContent='Klicke auf eine Liste, um neu zu starten.';vAkt=null;return}
+  vAkt=vStapel[0];$('#vCard').classList.remove('on');setTimeout(()=>{$('#vF').textContent=vAkt[0];$('#vB').textContent=vAkt[1]},200);$('#vInfo').textContent=`Noch ${vStapel.length} Karten · Karte antippen zum Umdrehen`}
+ else{const w=vWoerter();vAkt=w[Math.random()*w.length|0];const falsch=shuf(w.filter(x=>x!==vAkt)).slice(0,3);const opts=shuf([vAkt,...falsch]);let done=false;
+  $('#vQ').textContent=vAkt[0];$('#vFb').className='fb';$('#vOpts').innerHTML=opts.map((o,i)=>`<button class="opt" data-v="${i}" style="display:block;width:100%;text-align:left">${o[1]}</button>`).join('');
+  $$('#vOpts .opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=opts[+b.dataset.v]===vAkt;b.classList.add(ok?'ok':'no');$$('#vOpts .opt').forEach((x,i)=>{if(opts[i]===vAkt)x.classList.add('ok')});vN++;if(ok)vR++;punkt('vok',ok);$('#vScore').textContent=`${vR} / ${vN}`})}}
+$('#vCard').onclick=()=>$('#vCard').classList.toggle('on');
+$('#vKann').onclick=()=>{if(!vAkt)return;vStapel.shift();punkt('vok',true);vNeu()};
+$('#vNoch').onclick=()=>{if(!vAkt)return;vStapel.push(vStapel.shift());punkt('vok',false);vNeu()};
+$('#vNext').onclick=vNeu;
+$$('[data-vm]').forEach(b=>b.onclick=()=>{vModus=b.dataset.vm;$$('[data-vm]').forEach(x=>x.classList.toggle('ok',x===b));$('#vKarten').classList.toggle('hidden',vModus!=='karten');$('#vQuiz').classList.toggle('hidden',vModus!=='quiz');vMisch()});
+$$('[data-vl]').forEach(b=>b.onclick=()=>{vListe=b.dataset.vl;$$('[data-vl]').forEach(x=>x.classList.toggle('ok',x===b));vMisch()});
+vMisch();
+
+/* ---------- Navigation markieren ---------- */
+const secs=$$('section,header');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
