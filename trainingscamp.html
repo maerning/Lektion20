@@ -124,15 +124,15 @@ summary{cursor:pointer;font-weight:800;color:var(--gold2)}
 <!-- ================= PC ================= -->
 <section id="pc">
 <div class="sec-h"><span class="nr">⚔</span><h2>Das PC – Participium coniunctum</h2></div>
-<p class="lead">Ein Partizip „hängt“ an einem Bezugswort und stimmt mit ihm in <b>Kasus, Numerus und Genus</b> (KNG) überein. Zusammen bilden sie eine Einheit – die PC-Klammer.</p>
+<p class="lead">Ein Partizip „hängt“ an einem Bezugswort und stimmt mit ihm in <b>Kasus, Numerus und Genus</b> (KNG) überein. Alles, was zum Partizip gehört, steht in der PC-Klammer – direkt <b>hinter</b> dem Bezugswort.</p>
 <div class="grid2">
 <div class="card"><h3>So erkennst du es</h3>
-<div class="ex"><span class="la"><span class="br">[</span>Amici tuba <span class="u">territi</span><span class="br">]</span> statim abeunt.</span><br>
+<div class="ex"><span class="la">Amici <span class="br">(</span>tuba <span class="u">territi</span><span class="br">)</span> statim abeunt.</span><br>
 <span class="small">PPP <span class="lat">territi</span> <span class="arrow">→</span> Bezugswort <span class="lat">Amici</span> (Nom. Pl. m.)</span></div>
 <ol class="small">
 <li>Suche ein <b>PPP</b> (Endung -tus, -sus, -xus …).</li>
 <li>Suche das <b>Bezugswort</b> mit gleicher KNG-Endung.</li>
-<li>Setze die <b>Klammer</b>: Bezugswort … PPP. Was dazwischen steht, gehört dazu.</li>
+<li>Setze die <b>Klammer</b> direkt hinter das Bezugswort und schließe sie nach dem PPP. Das Bezugswort steht <b>außerhalb</b> der Klammer.</li>
 <li>Unterstreiche das PPP und ziehe einen <b>Pfeil</b> zum Bezugswort.</li>
 </ol></div>
 <div class="card"><h3>Zeitverhältnis</h3>
@@ -335,8 +335,8 @@ function pcNeu(){pcI=(pcI+1)%PC.length;const p=PC[pcOrder[pcI]];pcSt=0;
  $('#pcBox').innerHTML=`<div class="task" id="pcS">${w.map((x,i)=>`<span class="word" data-i="${i}">${x}</span>`).join(' ')}.</div><div class="fb info show" id="pcMsg">Tippe auf das PPP.</div><div id="pcM" class="hidden">${p.m.map((m,i)=>`<details><summary>${PCLAB[i]}</summary><p class="de">${m}</p></details>`).join('')}</div>`;
  $$('#pcS .word').forEach(el=>el.onclick=()=>{const t=el.textContent;
   if(pcSt===0){if(t===p.ppp){el.classList.add('ok');el.classList.add('u');pcSt=1;$('#pcMsg').textContent='Richtig, das PPP! Jetzt das Bezugswort (gleiche KNG-Endung).'}else{el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600);$('#pcMsg').textContent='Das ist kein PPP. Achte auf -tus, -sus, -xus …'}}
-  else if(pcSt===1){if(t===p.bez){el.classList.add('ok');pcSt=2;const ws=$$('#pcS .word');ws[p.kl[0]].insertAdjacentHTML('beforebegin','<span class="br">[</span>');ws[p.kl[1]].insertAdjacentHTML('afterend','<span class="br">]</span>');
-    $('#pcMsg').innerHTML=`Super! <span class="lat">${p.ppp}</span> <span class="arrow">→</span> <span class="lat">${p.bez}</span>. Die Klammer steht. Jetzt die Übersetzungen aufdecken:`;$('#pcM').classList.remove('hidden');pcN++;pcR++;punkt('pcaci',true);$('#pcScore').textContent=`${pcR} / ${pcN}`}
+  else if(pcSt===1){if(t===p.bez){el.classList.add('ok');pcSt=2;const ws=$$('#pcS .word');const bi=ws.findIndex(x=>x.textContent===p.bez),pi=ws.findIndex(x=>x.textContent===p.ppp);ws[bi+1].insertAdjacentHTML('beforebegin','<span class="br">(</span>');ws[pi].insertAdjacentHTML('afterend','<span class="br">)</span>');
+    $('#pcMsg').innerHTML=`Super! <span class="lat">${p.ppp}</span> <span class="arrow">→</span> <span class="lat">${p.bez}</span>. Die Klammer steht hinter dem Bezugswort. Jetzt die Übersetzungen aufdecken:`;$('#pcM').classList.remove('hidden');pcN++;pcR++;punkt('pcaci',true);$('#pcScore').textContent=`${pcR} / ${pcN}`}
    else{el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600);$('#pcMsg').textContent=`Passt nicht. Welches Wort stimmt in KNG mit „${p.ppp}“ überein?`}}});
 }
 $('#pcNext').onclick=pcNeu;pcNeu();
@@ -443,7 +443,7 @@ $('#gNext').onclick=gNeu;gNeu();
 
 /* ---------- Übersetzung ---------- */
 const U=[
- ['Duo Britanni a Calgaco missi prope castra Romanorum sedent.','Zwei von Calgacus geschickte Britannier sitzen nahe beim Lager der Römer.',['Prädikat: <span class="lat">sedent</span> (3. Pl.)','PC: <span class="br">[</span>Duo Britanni a Calgaco <span class="u">missi</span><span class="br">]</span> → Bezugswort Britanni','<span class="lat">a</span> + Abl. = von · <span class="lat">prope</span> + Akk. = nahe bei']],
+ ['Duo Britanni a Calgaco missi prope castra Romanorum sedent.','Zwei von Calgacus geschickte Britannier sitzen nahe beim Lager der Römer.',['Prädikat: <span class="lat">sedent</span> (3. Pl.)','PC: Duo Britanni <span class="br">(</span>a Calgaco <span class="u">missi</span><span class="br">)</span> → Bezugswort Britanni','<span class="lat">a</span> + Abl. = von · <span class="lat">prope</span> + Akk. = nahe bei']],
  ['Unus amicum rogat: „Videsne, quot milites in castris sint?','Einer fragt den Freund: „Siehst du, wie viele Soldaten im Lager sind?',['<span class="lat">-ne</span> macht den Satz zur Frage (nicht übersetzen)','<span class="lat">quot … sint</span>: indirekter Fragesatz, Konj. Präsens → gleichzeitig: „wie viele … sind“']],
  ['Timeo, ne a Romanis capiamur.','Ich fürchte, dass wir von den Römern gefangen werden.',['<span class="lat">timere, ne</span> = fürchten, <b>dass</b>','<span class="lat">capiamur</span>: 1. Pl. Konj. Präsens Passiv']],
  ['Alter amicum timere videt: „Tace!','Der andere sieht, dass der Freund sich fürchtet: „Schweig!',['AcI: <span class="br">[</span>amicum timere<span class="br">]</span>, Kopfverb <span class="lat u">videt</span>','Infinitiv Präsens → gleichzeitig · <span class="lat">tace</span> = Imperativ']],
@@ -451,7 +451,7 @@ const U=[
  ['Calgacus enim nos orat, ut castra spectemus.','Calgacus bittet uns nämlich, das Lager zu beobachten.',['<span class="lat">orare</span> + ut → Begehrsatz: „dass …“ oder „zu + Infinitiv“','<span class="lat">enim</span> = nämlich (steht an 2. Stelle)']],
  ['Romani tam stulti sunt, ut nos non videant.','Die Römer sind so dumm, dass sie uns nicht sehen.',['<span class="lat">tam … ut</span> → Konsekutivsatz: „so …, dass“']],
  ['Subito tuba sonat.','Plötzlich ertönt eine Trompete.',['<span class="lat">subito</span> = plötzlich · <span class="lat">sonare</span> = ertönen']],
- ['Amici tuba territi statim abeunt, ne capiantur.','Die durch die Trompete erschreckten Freunde gehen sofort weg, damit sie nicht gefangen werden.',['PC: <span class="br">[</span>Amici tuba <span class="u">territi</span><span class="br">]</span> · <span class="lat">tuba</span> = Ablativ: durch die Trompete','<span class="lat">ne</span> + Konj. ohne Verb des Fürchtens → Finalsatz: „damit nicht“']]];
+ ['Amici tuba territi statim abeunt, ne capiantur.','Die durch die Trompete erschreckten Freunde gehen sofort weg, damit sie nicht gefangen werden.',['PC: Amici <span class="br">(</span>tuba <span class="u">territi</span><span class="br">)</span> · <span class="lat">tuba</span> = Ablativ: durch die Trompete','<span class="lat">ne</span> + Konj. ohne Verb des Fürchtens → Finalsatz: „damit nicht“']]];
 $('#uBox').innerHTML=U.map((u,i)=>`<div class="card"><div class="la">${i+1}. ${u[0]}</div>
 <textarea rows="2" placeholder="Deine Übersetzung …" style="margin:10px 0"></textarea>
 <button class="btn ghost" data-uh="${i}">Hilfe</button><button class="btn" data-ul="${i}">Lösung zeigen</button>
