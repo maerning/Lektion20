@@ -211,7 +211,7 @@ summary{cursor:pointer;font-weight:800;color:var(--gold2)}
 <tr><td>kons. (i): capi-o</td><td class="lat">capi-a-m</td><td class="lat">capi-a-r</td></tr>
 <tr><td>i: audi-re</td><td class="lat">audi-a-m</td><td class="lat">audi-a-r</td></tr></table>
 <p class="small">Endungen Aktiv: -m, -s, -t, -mus, -tis, -nt · Passiv: -r, -ris, -tur, -mur, -mini, -ntur<br>
-Unregelmäßig: <span class="lat">sim, possim, eam, velim</span> (esse, posse, ire, velle)</p></div>
+Unregelmäßig (2. Person Singular): <span class="lat">sis, possis, eas, velis</span> (esse, posse, ire, velle)</p></div>
 <div class="card"><h3>Konjunktiv Perfekt</h3>
 <p class="small"><b>Aktiv:</b> Perfektstamm + <b>-erim, -eris, -erit, -erimus, -eritis, -erint</b></p>
 <div class="ex"><span class="lat">vic-erim, vic-eris, vic-erit …</span></div>
@@ -241,7 +241,7 @@ Unregelmäßig: <span class="lat">sim, possim, eam, velim</span> (esse, posse, i
 <tr><td><b>indirekter Fragesatz</b></td><td>Fragewort: <span class="lat">quis, quid, cur, ubi, quot, quantus, utrum … an, -ne</span> nach Verben des Fragens, Wissens, Sagens</td><td class="de">wer, was, warum, wo, wie viele, wie groß, ob … oder, ob</td></tr>
 <tr><td><b>cum-Satz</b></td><td><span class="lat">cum</span> + Konjunktiv; <span class="lat">tamen</span> im Hauptsatz → <b>obwohl</b></td><td class="de">als, nachdem · weil · obwohl</td></tr>
 </table>
-<div class="tip"><b>Zeitverhältnis:</b> Konjunktiv Präsens = <b>gleichzeitig</b> (<span class="lat">quot milites sint</span> – wie viele Soldaten <i>sind</i>), Konjunktiv Perfekt = <b>vorzeitig</b> (<span class="lat">quid Calgacus dixerit</span> – was Calgacus <i>gesagt hat</i>).</div></div>
+<div class="tip"><b>Zeitverhältnis:</b> Konjunktiv Präsens = <b>gleichzeitig</b> (<span class="lat">quot milites sint</span> – wie viele Soldaten <i>sind</i>), Konjunktiv Perfekt = <b>vorzeitig</b> (<span class="lat">quid Romani fecerint</span> – was die Römer <i>getan haben</i>).</div></div>
 <div class="card"><h3>Gliedsatz-Training <span class="score" id="gScore"></span></h3>
 <div class="bar"><i id="gBar"></i></div>
 <div class="task la" id="gTask"></div>
@@ -394,8 +394,9 @@ function bilde(v,t,pers,pass){
  const st=v.ppp.slice(0,-2),pl=pers>2;const end=pl?['i','ae','a']:['us','a','um'];
  return{f:end.map(e=>st+e+' '+SIM[pers]),h:`PPP <span class="lat">${st}${pl?'i, -ae, -a':'us, -a, -um'}</span> + <b>${SIM[pers]}</b> (Konj. Präs. von esse) → <span class="lat">${st}${end[0]} ${SIM[pers]}</span>`};}
 let fMode='mix',fCur=null,fR=0,fN=0,fDone=false;
-function fNeu(){const v=V[Math.random()*V.length|0];const t=fMode==='mix'?(Math.random()<.5?'praes':'perf'):fMode;
- const pass=v.pass&&Math.random()<.4;const pers=Math.random()*6|0;fCur={v,t,pass,pers,...bilde(v,t,pers,pass)};fDone=false;
+const SPERRE=new Set(["vocare|1|0","monere|5|0","audire|0|1","mittere|3|0","esse|2|0","capere|4|0","liberare|5|1","ire|2|0","laudare|0|0","videre|2|0","vincere|5|1","venire|4|0","posse|3|0","rapere|2|0","terrere|1|1","dare|5|0","rogare|2|0","habere|3|0","ducere|1|1","scire|5|0","velle|0|0","facere|4|0","superare|3|1","relinquere|2|0"]);
+function fNeu(){let v,t,pass,pers;do{v=V[Math.random()*V.length|0];t=fMode==='mix'?(Math.random()<.5?'praes':'perf'):fMode;
+ pass=v.pass&&Math.random()<.4?1:0;pers=Math.random()*6|0}while(SPERRE.has(v.inf+'|'+pers+'|'+pass));fCur={v,t,pass,pers,...bilde(v,t,pers,pass)};fDone=false;
  $('#fTask').innerHTML=`<span class="lat">${v.inf}</span> → ${PERS[pers]} · Konjunktiv <b>${t==='praes'?'Präsens':'Perfekt'}</b> · ${pass?'Passiv':'Aktiv'}`;
  $('#fIn').value='';$('#fFb').className='fb';$('#fIn').focus({preventScroll:true});}
 $('#fCheck').onclick=()=>{if(!fCur)return;const ein=norm($('#fIn').value);if(!ein)return;const ok=fCur.f.some(f=>norm(f)===ein);
